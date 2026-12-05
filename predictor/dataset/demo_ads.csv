@@ -1,0 +1,32 @@
+
+age,device,category,user_interest,ad_description,time_of_day,previous_clicks,clicked
+19,Mobile,Technology,Gadgets,Latest smartphone with smart features,Morning,2,1
+25,Desktop,Fashion,Clothing,New summer fashion collection,Evening,1,1
+32,Mobile,Food,Cooking,Easy cooking recipes and kitchen tools,Afternoon,0,0
+21,Tablet,Education,Learning,Online programming courses,Evening,3,1
+28,Mobile,Sports,Fitness,Home workout equipment,Morning,0,0
+35,Desktop,Technology,Software,Cloud software solutions,Afternoon,2,1
+23,Mobile,Travel,Adventure,Explore beautiful travel destinations,Evening,1,1
+40,Desktop,Food,Cooking,Premium kitchen appliances,Morning,0,0
+18,Mobile,Education,Programming,Learn Python for beginners,Afternoon,4,1
+30,Tablet,Fashion,Accessories,Trendy watches and accessories,Evening,1,0
+26,Mobile,Technology,Gadgets,Wireless headphones and speakers,Morning,3,1
+38,Desktop,Travel,Hotels,Comfortable holiday hotel packages,Afternoon,0,0
+22,Mobile,Sports,Cricket,Cricket equipment and sportswear,Evening,2,1
+29,Desktop,Education,Learning,Professional online certification,Morning,1,0
+20,Mobile,Fashion,Clothing,Affordable casual clothing,Afternoon,2,1
+45,Tablet,Food,Cooking,Healthy food delivery service,Evening,0,0
+24,Mobile,Technology,Software,Useful productivity applications,Morning,3,1
+33,Desktop,Sports,Fitness,Fitness training membership,Afternoon,1,0
+19,Tablet,Education,Programming,Web development training,Evening,2,1
+36,Mobile,Travel,Adventure,Weekend adventure trip offers,Morning,0,0
+27,Desktop,Technology,Gadgets,Smart home electronic devices,Afternoon,2,1
+31,Mobile,Fashion,Accessories,Latest fashion accessories,Evening,1,0
+21,Mobile,Education,Learning,Interactive online learning platform,Morning,3,1
+42,Desktop,Food,Cooking,Kitchen cooking essentials,Afternoon,0,0
+23,Tablet,Sports,Cricket,Cricket coaching online course,Evening,2,1
+34,Mobile,Technology,Software,Secure cloud storage service,Morning,1,1
+28,Desktop,Travel,Hotels,Luxury hotel booking offers,Afternoon,0,0
+20,Mobile,Fashion,Clothing,New trendy fashion collection,Evening,3,1
+39,Tablet,Education,Learning,Online skill development courses,Morning,1,0
+25,Mobile,Food,Cooking,Quick meal preparation products,Afternoon,2,1

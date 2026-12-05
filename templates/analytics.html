@@ -1,0 +1,211 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdaptiveAd | Analytics</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="dashboard-nav">
+    <a href="{% url 'home' %}">Dashboard</a>
+    <a href="{% url 'history' %}">Prediction History</a>
+    <a href="{% url 'analytics' %}">Analytics</a>
+</nav>
+
+<main class="main-content">
+    <section class="content-card prediction-section">
+
+        <h2>📊 Analytics Dashboard</h2>
+        <p>Overview of saved advertisement prediction records.</p>
+
+        <div class="analytics-grid">
+
+            <div class="stat-card total-card">
+                <h3>Total Predictions</h3>
+                <h1>{{ total_predictions }}</h1>
+            </div>
+
+            <div class="stat-card success-card">
+                <h3>Likely to Click</h3>
+                <h1>{{ likely_clicks }}</h1>
+            </div>
+
+            <div class="stat-card warning-card">
+                <h3>Unlikely to Click</h3>
+                <h1>{{ unlikely_clicks }}</h1>
+            </div>
+
+        </div>
+
+        <!-- EXISTING CHART.JS GRAPH -->
+        <div class="content-card chart-card">
+            <h2>Prediction Result Analysis</h2>
+            <h3>Click Prediction Comparison</h3>
+
+            <canvas id="predictionChart"></canvas>
+
+            {% if total_predictions == 0 %}
+                <p>No prediction data available yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- NEW MATPLOTLIB GRAPH -->
+        <div class="content-card chart-card">
+
+            <h2>🤖 AI Analytics - Matplotlib</h2>
+
+            <h3>Advertisement Click Prediction Visualization</h3>
+
+            {% if chart %}
+                <img
+                    src="data:image/png;base64,{{ chart }}"
+                    alt="Matplotlib Advertisement Prediction Chart"
+                    style="
+                        width:100%;
+                        max-width:850px;
+                        display:block;
+                        margin:20px auto;
+                        border-radius:12px;
+                    "
+                >
+            {% else %}
+                <p>No Matplotlib chart available.</p>
+            {% endif %}
+
+            <p>
+                This chart is generated using Python Matplotlib
+                from saved prediction records.
+            </p>
+
+        </div>
+
+        <!-- CATEGORY ANALYSIS -->
+        <h2>Advertisement Category Analysis</h2>
+
+        {% if category_data %}
+            {% for item in category_data %}
+                <div class="content-card chart-card">
+
+                    <h3>{{ item.category }}</h3>
+
+                    <p>Total Predictions: {{ item.total }}</p>
+
+                    <progress
+                        class="category-progress"
+                        max="{{ total_predictions }}"
+                        value="{{ item.total }}">
+                    </progress>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No category data available yet.</p>
+        {% endif %}
+
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Django data -->
+{{ likely_clicks|json_script:"likely-clicks-data" }}
+{{ unlikely_clicks|json_script:"unlikely-clicks-data" }}
+
+<script>
+
+const likelyClicks = JSON.parse(
+    document.getElementById('likely-clicks-data').textContent
+);
+
+const unlikelyClicks = JSON.parse(
+    document.getElementById('unlikely-clicks-data').textContent
+);
+
+const ctx = document.getElementById('predictionChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['Likely to Click', 'Unlikely to Click'],
+
+        datasets: [{
+
+            label: 'Number of Predictions',
+
+            data: [likelyClicks, unlikelyClicks],
+
+            backgroundColor: ['#a855f7', '#06b6d4'],
+
+            borderRadius: 12,
+
+            barThickness: 65
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: '#ffffff'
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                ticks: { color: '#ffffff' },
+
+                grid: { display: false }
+
+            },
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    color: '#ffffff',
+
+                    precision: 0
+
+                },
+
+                grid: {
+
+                    color: 'rgba(255,255,255,0.12)'
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

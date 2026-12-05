@@ -1,0 +1,77 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdaptiveAd | Prediction History</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <a href="{% url 'home' %}">🏠 Dashboard</a>
+        <a href="{% url 'history' %}">📋 Prediction History</a>
+        <a href="{% url 'analytics' %}">📊 Analytics</a>
+    </nav>
+    <main class="main-content">
+        <section class="content-card prediction-section">
+            <h2>📊 Prediction History</h2>
+            <a href="{% url 'export' %}" class="predict-btn">
+                📥 Download Prediction Report
+            </a>
+            <p>View your previously saved advertisement details.</p>
+
+            {% if predictions %}
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Interest</th>
+                            <th>Device</th>
+                            <th>Category</th>
+                            <th>Time</th>
+                            <th>Previous Clicks</th>
+                            <th>Prediction Result</th>
+                            <th>Click Probability</th>
+                            <th>Description</th>
+                            <th>Saved Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in predictions %}
+                        <tr>
+                            <td>{{ item.age|default:"—" }}</td>
+                            <td>{{ item.user_interest }}</td>
+                            <td>{{ item.device }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>{{ item.time_of_day }}</td>
+                            <td>{{ item.previous_clicks }}</td>
+                            <td>{{ item.prediction_result|default:"—" }}</td>
+                            <td>
+                                {% if item.click_probability != None %}
+                                    {{ item.click_probability|floatformat:2 }}%
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>{{ item.prediction_result }}</td>
+                            <td>{{ item.click_probability }}</td>
+                            <td>{{ item.ad_description }}</td>
+                            <td>{{ item.created_at|date:"d M Y, h:i A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p>No saved predictions yet.</p>
+            {% endif %}
+
+            <a href="{% url 'home' %}">← Back to Dashboard</a>
+        </section>
+    </main>
+
+</body>
+</html>
