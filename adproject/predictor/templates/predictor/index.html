@@ -1,0 +1,456 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AdaptiveAd | AI Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">Adaptive<span>Ad</span></h2>
+        <p class="sidebar-subtitle">AI AD INTELLIGENCE</p>
+
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link active">
+                ⌂ Dashboard
+            </a>
+
+            <a href="{% url 'history' %}" class="nav-link">
+                ◷ Prediction History
+            </a>
+
+            <a href="{% url 'analytics' %}" class="nav-link">
+                ▥ Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>AI Powered Prediction</p>
+            <small>AdaptiveAd System</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your AI Advertisement Intelligence System</p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                System Active
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME CARD -->
+        <section class="welcome-card">
+
+            <div>
+                <p class="eyebrow">ARTIFICIAL INTELLIGENCE</p>
+
+                <h2>Advertisement Click Prediction</h2>
+
+                <p>
+                    Predict user advertisement click behaviour using
+                    Machine Learning and adaptive learning.
+                </p>
+            </div>
+
+            <div class="welcome-icon">✦</div>
+
+        </section>
+
+
+        <!-- PREDICTION GRID -->
+        <section class="content-grid">
+
+            <!-- INPUT FORM -->
+            <div class="panel prediction-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Make a Prediction</h2>
+                        <p>Enter visitor details below</p>
+                    </div>
+
+                    <span class="panel-icon">◎</span>
+                </div>
+
+                <form method="POST" action="{% url 'home' %}">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="5"
+                            max="100"
+                            step="1"
+                            placeholder="Enter age"
+                            value="{{ form.age|default:'' }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time_spent">
+                            Time Spent on Site (minutes)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="time_spent"
+                            name="time_spent"
+                            min="0"
+                            max="600"
+                            step="any"
+                            placeholder="Enter time spent"
+                            value="{{ form.time_spent|default:'' }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previous_clicks">
+                            Previous Ad Clicks
+                        </label>
+
+                        <input
+                            type="number"
+                            id="previous_clicks"
+                            name="previous_clicks"
+                            min="0"
+                            max="1000"
+                            step="1"
+                            placeholder="Enter previous clicks"
+                            value="{{ form.previous_clicks|default:'' }}"
+                            required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Predict Click Behaviour →
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- PREDICTION RESULT -->
+            <div class="panel result-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Prediction Result</h2>
+                        <p>AI generated result</p>
+                    </div>
+
+                    <span class="panel-icon">✧</span>
+                </div>
+
+                {% if result %}
+
+                    <div class="result-box">
+
+                        <p class="result-label">PREDICTION</p>
+
+                        <h2>{{ result }}</h2>
+
+                        {% if details %}
+
+                            <div class="probability">
+                                <span>Click Probability</span>
+
+                                <strong>
+                                    {{ details.click_probability }}%
+                                </strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div
+                                    class="progress-fill probability-bar"
+                                    data-width="{{ details.click_probability }}">
+                                </div>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-result">
+
+                        <div class="empty-icon">◎</div>
+
+                        <h3>Awaiting Prediction</h3>
+
+                        <p>
+                            Enter visitor details and click Predict
+                            to see the result.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if details %}
+
+                    <div class="result-details">
+
+                        <h3>Visitor Information</h3>
+
+                        <p>
+                            <span>Age Group</span>
+                            <strong>{{ details.age_group }}</strong>
+                        </p>
+
+                        <p>
+                            <span>Prediction</span>
+                            <strong>{{ details.prediction }}</strong>
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLAINABLE AI -->
+        {% if details %}
+
+            <section class="panel explain-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explainable AI</h2>
+
+                        <p>
+                            Understand which factors influenced
+                            the prediction
+                        </p>
+                    </div>
+
+                    <span class="panel-icon">✦</span>
+                </div>
+
+                <div class="factor-list">
+
+                    {% for factor in details.factors %}
+
+                        <div class="factor-item">
+
+                            <div class="factor-info">
+
+                                <strong>{{ factor.feature }}</strong>
+
+                                <span class="{% if factor.direction == 'increases' %}positive{% else %}negative{% endif %}">
+                                    {{ factor.direction|title }}
+                                    click likelihood
+                                </span>
+
+                            </div>
+
+                            <div class="factor-share">
+
+                                <strong>{{ factor.share }}%</strong>
+
+                                <div class="progress-track">
+
+                                    <div
+                                        class="progress-fill factor-bar"
+                                        data-width="{{ factor.share }}">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- FEEDBACK -->
+            <section class="panel feedback-panel">
+
+                <h2>Improve the AI Model</h2>
+
+                <p>Was the advertisement actually clicked?</p>
+
+                <div class="feedback-buttons">
+
+                    <button
+                        type="button"
+                        class="feedback-btn yes-btn"
+                        onclick="sendFeedback(true)">
+                        Yes, Clicked
+                    </button>
+
+                    <button
+                        type="button"
+                        class="feedback-btn no-btn"
+                        onclick="sendFeedback(false)">
+                        No, Not Clicked
+                    </button>
+
+                </div>
+
+                <p id="feedback-message" class="feedback-message"></p>
+
+                <div
+                    id="feedback-panel"
+                    data-prediction-id="{{ prediction_id|default:'' }}"
+                    data-feedback-url="{% url 'feedback' %}">
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            AdaptiveAd | AI Advertisement Intelligence System
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const bars = document.querySelectorAll(
+                ".probability-bar, .factor-bar"
+            );
+
+            bars.forEach(function (bar) {
+
+                const width = Number(bar.dataset.width);
+
+                if (Number.isFinite(width)) {
+
+                    const safeWidth = Math.max(
+                        0,
+                        Math.min(100, width)
+                    );
+
+                    bar.style.width = safeWidth + "%";
+
+                }
+
+            });
+
+        });
+
+
+        function sendFeedback(clicked) {
+
+            const message = document.getElementById(
+                "feedback-message"
+            );
+
+            const panel = document.getElementById(
+                "feedback-panel"
+            );
+
+            if (!message || !panel) {
+                return;
+            }
+
+            const predictionId = panel.dataset.predictionId;
+            const feedbackUrl = panel.dataset.feedbackUrl;
+
+            if (!predictionId) {
+
+                message.textContent =
+                    "Prediction ID is missing. Please make a new prediction.";
+
+                return;
+            }
+
+            message.textContent = "Saving feedback...";
+
+            fetch(feedbackUrl, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value
+                },
+
+                body: JSON.stringify({
+                    prediction_id: Number(predictionId),
+                    clicked: clicked
+                })
+
+            })
+
+            .then(function (response) {
+
+                return response.json().then(function (data) {
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error || "Unable to save feedback."
+                        );
+                    }
+
+                    return data;
+
+                });
+
+            })
+
+            .then(function () {
+
+                message.textContent =
+                    "Feedback saved successfully! AI model updated.";
+
+            })
+
+            .catch(function (error) {
+
+                message.textContent = error.message;
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+

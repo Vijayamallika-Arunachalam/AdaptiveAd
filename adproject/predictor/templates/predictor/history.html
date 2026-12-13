@@ -1,0 +1,179 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdaptiveAd | Prediction History</title>
+    <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+
+    <style>
+        .history-panel {
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            margin-top: 20px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #293957;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            color: #53dfff;
+            background: #0b1730;
+        }
+
+        .history-table td {
+            color: #c5d3ee;
+        }
+
+        .history-table tr:hover td {
+            background: #192746;
+        }
+
+        .likely {
+            color: #4ce5ad !important;
+        }
+
+        .unlikely {
+            color: #ff9aaf !important;
+        }
+
+        .feedback-status {
+            color: #53dfff;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 35px;
+            color: #91a2ca;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">Adaptive<span>Ad</span></h2>
+    <p class="sidebar-subtitle">AI AD INTELLIGENCE</p>
+
+    <nav>
+        <a href="{% url 'home' %}" class="nav-link">⌂ Dashboard</a>
+        <a href="{% url 'history' %}" class="nav-link active">◷ Prediction History</a>
+        <a href="{% url 'analytics' %}" class="nav-link">▥ Analytics</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>AI Powered Prediction</p>
+        <small>AdaptiveAd System</small>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Prediction History</h1>
+            <p>View all previously saved advertisement predictions</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span> System Active
+        </div>
+    </header>
+
+    <section class="welcome-card">
+        <div>
+            <p class="eyebrow">PREDICTION RECORDS</p>
+            <h2>Your Prediction History</h2>
+            <p>Review prediction results and user feedback.</p>
+        </div>
+        <div class="welcome-icon">◷</div>
+    </section>
+
+    <section class="panel history-panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>All Predictions</h2>
+                <p>Latest predictions appear first</p>
+            </div>
+            <span class="panel-icon">▤</span>
+        </div>
+
+        {% if predictions %}
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Age</th>
+                    <th>Time Spent</th>
+                    <th>Previous Clicks</th>
+                    <th>Probability</th>
+                    <th>Prediction</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in predictions %}
+                <tr>
+                    <td>{{ item.created_at|date:"d M Y, H:i" }}</td>
+                    <td>{{ item.age }}</td>
+                    <td>{{ item.time_spent }}</td>
+                    <td>{{ item.previous_clicks }}</td>
+                    <td>{{ item.click_probability }}%</td>
+
+                    <td>
+                        {% if item.prediction == "Likely to Click" %}
+                            <span class="likely">{{ item.prediction }}</span>
+                        {% else %}
+                            <span class="unlikely">{{ item.prediction }}</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.clicked == True %}
+                            <span class="likely">Clicked</span>
+                        {% elif item.clicked == False %}
+                            <span class="unlikely">Not Clicked</span>
+                        {% else %}
+                            <span class="feedback-status">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty-history">
+            <h3>No Prediction Records Yet</h3>
+            <p>Make your first prediction from the Dashboard.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer class="footer">
+        AdaptiveAd | AI Advertisement Intelligence System
+    </footer>
+
+</main>
+
+</body>
+</html>

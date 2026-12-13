@@ -5,3 +5,13 @@ __pycache__/
 db.sqlite3
 .env
 .DS_Store
+__pycache__/
+*.py[cod]
+*.sqlite3*
+ad_click_dataset.csv
+.env*
+.venv/
+venv/
+.vscode/
+staticfiles/
+*.zip

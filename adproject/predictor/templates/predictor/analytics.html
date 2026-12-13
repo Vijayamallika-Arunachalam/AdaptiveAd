@@ -1,0 +1,428 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AdaptiveAd | Analytics</title>
+
+    <link rel="stylesheet"
+          href="{% static 'predictor/style.css' %}">
+
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: #111b35;
+            border: 1px solid #26395f;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .stat-card p {
+            color: #91a2ca;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            color: #53dfff;
+            font-size: 28px;
+            margin-top: 12px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .analytics-panel {
+            margin-bottom: 22px;
+        }
+
+        .chart-row {
+            margin: 24px 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #c5d3ee;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .chart-track {
+            width: 100%;
+            height: 13px;
+            background: #263653;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .chart-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width 0.7s ease;
+        }
+
+        .likely-fill {
+            background: linear-gradient(90deg, #13a77b, #4ce5ad);
+        }
+
+        .unlikely-fill {
+            background: linear-gradient(90deg, #c34c70, #ff9aaf);
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #293957;
+            color: #aebfe1;
+            font-size: 14px;
+        }
+
+        .metric-row strong {
+            color: #53dfff;
+        }
+
+        .analytics-note {
+            color: #91a2ca;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 class="logo">Adaptive<span>Ad</span></h2>
+
+    <p class="sidebar-subtitle">AI AD INTELLIGENCE</p>
+
+    <nav>
+        <a href="{% url 'home' %}" class="nav-link">
+            ⌂ Dashboard
+        </a>
+
+        <a href="{% url 'history' %}" class="nav-link">
+            ◷ Prediction History
+        </a>
+
+        <a href="{% url 'analytics' %}" class="nav-link active">
+            ▥ Analytics
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>AI Powered Prediction</p>
+        <small>AdaptiveAd System</small>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Analytics Dashboard</h1>
+            <p>Monitor prediction results and model performance</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            System Active
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME CARD -->
+    <section class="welcome-card">
+
+        <div>
+            <p class="eyebrow">AI PERFORMANCE OVERVIEW</p>
+
+            <h2>Advertisement Intelligence Analytics</h2>
+
+            <p>
+                Understand prediction patterns, feedback,
+                and adaptive model performance.
+            </p>
+        </div>
+
+        <div class="welcome-icon">▥</div>
+
+    </section>
+
+
+    <!-- STATISTICS CARDS -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Predictions</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Likely to Click</p>
+            <h2>{{ likely }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Unlikely to Click</p>
+            <h2>{{ unlikely }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Feedback Received</p>
+            <h2>{{ feedback_count }}</h2>
+        </div>
+
+    </section>
+
+
+    <section class="analytics-grid">
+
+        <!-- PREDICTION DISTRIBUTION -->
+        <div class="panel analytics-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Prediction Distribution</h2>
+                    <p>Comparison of prediction results</p>
+                </div>
+
+                <span class="panel-icon">▤</span>
+            </div>
+
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+                    <span>Likely to Click</span>
+                    <strong>{{ likely }}</strong>
+                </div>
+
+                <div class="chart-track">
+                    <div
+                        class="chart-fill likely-fill"
+                        data-value="{{ likely }}"
+                        data-total="{{ total }}">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+                    <span>Unlikely to Click</span>
+                    <strong>{{ unlikely }}</strong>
+                </div>
+
+                <div class="chart-track">
+                    <div
+                        class="chart-fill unlikely-fill"
+                        data-value="{{ unlikely }}"
+                        data-total="{{ total }}">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <p class="analytics-note">
+                This chart displays the distribution of predictions
+                saved in the database.
+            </p>
+
+        </div>
+
+
+        <!-- MODEL PERFORMANCE -->
+        <div class="panel analytics-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Model Performance</h2>
+                    <p>Machine Learning evaluation metrics</p>
+                </div>
+
+                <span class="panel-icon">✦</span>
+            </div>
+
+
+            <div class="metric-row">
+                <span>Initial Accuracy</span>
+                <strong>
+                    {{ initial_metrics.accuracy|floatformat:4 }}
+                </strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Current Accuracy</span>
+                <strong>
+                    {{ metrics.accuracy|floatformat:4 }}
+                </strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Initial AUC Score</span>
+                <strong>
+                    {{ initial_metrics.auc|floatformat:4 }}
+                </strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Current AUC Score</span>
+                <strong>
+                    {{ metrics.auc|floatformat:4 }}
+                </strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Evaluation Samples</span>
+                <strong>{{ metrics.samples }}</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ADAPTIVE LEARNING -->
+        <div class="panel analytics-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Adaptive Learning</h2>
+                    <p>Learning from user feedback</p>
+                </div>
+
+                <span class="panel-icon">↗</span>
+            </div>
+
+            <div class="metric-row">
+                <span>Feedback Samples Learned</span>
+                <strong>{{ model_updates }}</strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Feedback Records Saved</span>
+                <strong>{{ feedback_count }}</strong>
+            </div>
+
+            <p class="analytics-note">
+                The model uses user feedback to update its
+                predictions through incremental learning.
+            </p>
+
+        </div>
+
+
+        <!-- SYSTEM INFORMATION -->
+        <div class="panel analytics-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Information</h2>
+                    <p>Project technology overview</p>
+                </div>
+
+                <span class="panel-icon">⚙</span>
+            </div>
+
+            <div class="metric-row">
+                <span>Algorithm</span>
+                <strong>SGD Classifier</strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Learning Method</span>
+                <strong>Incremental Learning</strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Prediction Features</span>
+                <strong>3</strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Data Storage</span>
+                <strong>SQLite</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        AdaptiveAd | AI Advertisement Intelligence System
+    </footer>
+
+</main>
+
+
+<!-- CHART BAR SCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bars = document.querySelectorAll(".chart-fill");
+
+    bars.forEach(function (bar) {
+
+        const value = Number(bar.dataset.value);
+        const total = Number(bar.dataset.total);
+
+        let percentage = 0;
+
+        if (total > 0 && Number.isFinite(value)) {
+            percentage = (value / total) * 100;
+        }
+
+        bar.style.width = percentage + "%";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
